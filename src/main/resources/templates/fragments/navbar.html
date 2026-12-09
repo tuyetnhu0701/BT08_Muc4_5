@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+<nav th:fragment="navbar(activePage)" class="navbar navbar-expand-lg bg-white border-bottom sticky-top shadow-sm mb-4 py-2">
+    <div class="container">
+        <a class="navbar-brand fw-bold text-primary d-flex align-items-center gap-2" href="/">
+            <span class="bg-primary text-white rounded-3 px-2 py-1 fs-6">BT08</span>
+            <span>FashionStore</span>
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="mainNav">
+            <ul class="navbar-nav mx-auto gap-1">
+                <li class="nav-item">
+                    <a class="nav-link px-3 rounded-pill"
+                       th:classappend="${activePage == 'home'} ? 'bg-primary text-white fw-semibold' : 'text-secondary'"
+                       href="/">Trang chủ (GraphQL)</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link px-3 rounded-pill"
+                       th:classappend="${activePage == 'rest-cate'} ? 'bg-primary text-white fw-semibold' : 'text-secondary'"
+                       href="/rest/categories">Category (REST)</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link px-3 rounded-pill"
+                       th:classappend="${activePage == 'rest-prod'} ? 'bg-primary text-white fw-semibold' : 'text-secondary'"
+                       href="/rest/products">Product (REST)</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link px-3 rounded-pill"
+                       th:classappend="${activePage == 'gql-cate'} ? 'bg-primary text-white fw-semibold' : 'text-secondary'"
+                       href="/graphql-ui/categories">Category (GraphQL)</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link px-3 rounded-pill"
+                       th:classappend="${activePage == 'gql-prod'} ? 'bg-primary text-white fw-semibold' : 'text-secondary'"
+                       href="/graphql-ui/products">Product (GraphQL)</a>
+                </li>
+            </ul>
+            <div class="d-flex gap-2">
+                <a class="btn btn-sm btn-outline-primary rounded-pill px-3" href="/swagger-ui/index.html" target="_blank">Swagger UI</a>
+                <a class="btn btn-sm btn-primary rounded-pill px-3" href="/graphiql" target="_blank">GraphiQL</a>
+            </div>
+        </div>
+    </div>
+</nav>
+</body>
+</html>
